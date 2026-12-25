@@ -4,6 +4,7 @@
 // file that was distributed with this source code.
 
 use clap::{Arg, ArgAction, Command};
+use std::ffi::OsString;
 use std::thread;
 use std::time::Duration;
 use uucore::translate;
@@ -20,6 +21,13 @@ mod options {
 
 #[uucore::main]
 pub fn uumain(args: impl uucore::Args) -> UResult<()> {
+    let args: Vec<OsString> = args.collect();
+    // `--` ends option parsing. With nothing after it there are zero operands,
+    // and that is not an error, unlike a plain invocation with no arguments.
+    if args.len() == 2 && args[1] == "--" {
+        return Ok(());
+    }
+
     let matches = uucore::clap_localization::handle_clap_result(uu_app(), args)?;
 
     #[expect(clippy::unwrap_used, reason = "set as required by clap")]

@@ -108,6 +108,11 @@ fn test_sleep_no_argument() {
 }
 
 #[test]
+fn test_sleep_double_dash_only() {
+    new_ucmd!().arg("--").succeeds().no_output();
+}
+
+#[test]
 fn test_sleep_sum_duration_same_suffix() {
     let millis_200 = Duration::from_millis(100 + 100);
     let before_test = Instant::now();
